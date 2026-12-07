@@ -1,10 +1,14 @@
 import app from "./app"
+import { pool } from "./config/db";
 import config from "./config/env";
 
 
-const startServer = ()=>{
+const startServer = async ()=>{
      
     try {
+        const time = await pool.query("SELECT NOW()")
+        console.log("Database connected successfully on: ", time.rows[0].now);
+
        app.listen(config.port, ()=>{
     console.log(`Server Listening on PORT: ${config.port}`)
 });  
